@@ -28,6 +28,10 @@ const authMarkup = `
     <div class="auth-modal" id="authModal" hidden>
         <div class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="authTitle">
             <button class="auth-close" id="authClose" type="button" aria-label="Close">&times;</button>
+            <div class="auth-brand">
+                <img class="brand-logo" src="/assets/letter-m.png" alt="" aria-hidden="true">
+                <span>MStream</span>
+            </div>
             <p class="eyebrow">MEMBERS AREA</p>
             <h2 id="authTitle">Welcome back</h2>
             <p class="auth-description" id="authDescription">Log in to save your favorites across devices.</p>
