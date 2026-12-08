@@ -1,8 +1,7 @@
 import { initializeSearch } from "./search.js";
 
-const pointerFine = window.matchMedia("(hover: hover) and (pointer: fine)");
-
 document.addEventListener("DOMContentLoaded", () => {
+    initializeAmbientMotion();
     const header = document.querySelector("header > div");
     header?.classList.add("site-nav");
     const navigation = header?.querySelector("nav");
@@ -41,25 +40,35 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 
-if (pointerFine.matches) {
-    const glow = document.createElement("div");
-    glow.className = "cursor-glow";
-    document.body.appendChild(glow);
-
-    document.addEventListener("pointermove", (event) => {
-        glow.style.left = `${event.clientX}px`;
-        glow.style.top = `${event.clientY}px`;
+function initializeAmbientMotion() {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let enabled = true;
+    try { enabled = localStorage.getItem("mstream-ambient-motion") !== "off"; } catch { /* Storage is optional. */ }
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "ambient-toggle";
+    button.setAttribute("aria-label", "Animate background");
+    const icon = document.createElement("span");
+    icon.className = "ambient-indicator";
+    icon.setAttribute("aria-hidden", "true");
+    const label = document.createElement("span");
+    button.append(icon, label);
+    function update() {
+        const active = enabled && !reducedMotion.matches;
+        document.body.classList.toggle("ambient-paused", !active);
+        document.body.classList.toggle("ambient-idle", document.hidden);
+        button.setAttribute("aria-pressed", String(active));
+        button.disabled = reducedMotion.matches;
+        label.textContent = active ? "Ambient on" : "Ambient off";
+        button.title = reducedMotion.matches ? "Motion is off in your device settings" : active ? "Pause background animation" : "Play background animation";
+    }
+    button.addEventListener("click", () => {
+        enabled = !enabled;
+        try { localStorage.setItem("mstream-ambient-motion", enabled ? "on" : "off"); } catch { /* Keep the control usable without storage. */ }
+        update();
     });
-
-    document.addEventListener("pointerover", (event) => {
-        if (event.target instanceof Element && event.target.closest("a, button, input, article")) {
-            glow.classList.add("is-hovering");
-        }
-    });
-
-    document.addEventListener("pointerout", (event) => {
-        if (event.target instanceof Element && event.target.closest("a, button, input, article")) {
-            glow.classList.remove("is-hovering");
-        }
-    });
+    reducedMotion.addEventListener("change", update);
+    document.addEventListener("visibilitychange", update);
+    document.body.append(button);
+    update();
 }
