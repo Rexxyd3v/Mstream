@@ -6,9 +6,9 @@
     <title>Home | MStream</title>
     <link rel="icon" type="image/png" href="../assets/letter-m.png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../dist/output.css">
+    <link rel="stylesheet" href="../dist/output.css?v=20261227">
 </head>
-<body class="min-h-screen bg-black text-white">
+<body class="page-home min-h-screen bg-black text-white">
     <header class="glass-nav sticky top-0 z-50">
         <div class="site-nav mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4">
             <a href="./home.html" class="brand"><img class="brand-logo" src="../assets/letter-m.png" alt="" aria-hidden="true"><span>MStream</span></a>
@@ -31,58 +31,67 @@
         </div>
     </header>
 
-    <main class="mx-auto max-w-7xl px-6">
+    <main class="home-main">
 
         <!-- Hero -->
-        <section class="home-hero" id="movieSpotlight">
+        <section class="home-hero movie-spotlight-shell" id="movieSpotlight">
             <div class="hero-copy">
-                <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR NEXT MOVIE NIGHT STARTS HERE</p>
-                <h1>Watch something<br><span>you’ll love.</span></h1>
-                <p class="hero-description">A little escape is always close. Find your next favorite film or series, all in one place.</p>
+                <p class="eyebrow"><span class="eyebrow-dot"></span> NOW STREAMING</p>
+                <h1>Watch something<br><span>unforgettable.</span></h1>
+                <p class="hero-description">Films and series curated for quiet nights and big stories—all in one place.</p>
                 <div class="hero-actions">
                     <a href="./movies.html" class="hero-primary">Explore movies <span aria-hidden="true">↗</span></a>
                     <a href="./tv-series.html" class="hero-secondary">Browse series</a>
                 </div>
-                <div class="hero-note"><span class="hero-note-line"></span> HANDPICKED FOR YOUR NEXT WATCH</div>
             </div>
         </section>
 
-        <section class="catalog-section history-section" aria-labelledby="historyTitle">
-            <div class="history-heading">
-                <div><p class="eyebrow section-eyebrow">PICK UP YOUR LAST SELECTION</p><h2 id="historyTitle">Continue watching</h2></div>
-                <button id="clearHistory" type="button" hidden>Clear history</button>
-            </div>
-            <p class="history-note">Your last 50 opened titles, saved in this browser. Continue restores your episode; playback starts where the provider allows.</p>
-            <p id="historyEmpty" class="history-empty" hidden>Nothing here yet. Open a movie or episode to start your watch history.</p>
-            <p id="historyStatus" class="history-note" role="status"></p>
-            <div id="historyGrid" class="history-grid"></div>
-        </section>
+        <div class="page-content mx-auto max-w-7xl px-6">
 
-        <section id="recommendationsSection" class="catalog-section" hidden>
-            <div class="mb-6 flex items-center justify-between">
-                <div><p class="eyebrow section-eyebrow">MADE FOR YOU</p><h2 class="text-lg font-semibold text-white">Recommended for you</h2></div>
-            </div>
-            <div id="recommendationGrid" class="movie-rail"></div>
-        </section>
+            <section class="catalog-section history-section" aria-labelledby="historyTitle">
+                <div class="history-heading">
+                    <div><p class="eyebrow section-eyebrow">CONTINUE</p><h2 id="historyTitle">Continue watching</h2></div>
+                    <button id="clearHistory" type="button" hidden>Clear history</button>
+                </div>
+                <p id="historyEmpty" class="history-empty" hidden>Open a movie or episode to pick up right where you left off.</p>
+                <p id="historyStatus" class="history-note" role="status"></p>
+                <div id="historyGrid" class="history-grid"></div>
+            </section>
 
-        <!-- Grid section -->
-        <section class="catalog-section">
-            <div class="browse-filters" role="group" aria-label="Filter titles">
-                <div class="filter-heading"><span class="eyebrow">CURATE YOUR NIGHT</span><strong>Find your kind of story.</strong></div>
-                <label for="categoryFilter">Category<select id="categoryFilter"><option value="all">Movies &amp; series</option><option value="movie">Movies</option><option value="tv">TV series</option></select></label>
-                <label for="genreFilter">Genre<select id="genreFilter"><option value="">All genres</option></select></label>
-                <button id="resetFilters" type="button">Reset</button>
-            </div>
-            <div class="mb-6 flex items-center justify-between">
-                <div><p class="eyebrow section-eyebrow">THE GOOD STUFF</p><h2 id="sectionTitle" class="text-lg font-semibold text-white">Popular Movies</h2></div>
-                <a href="./movies.html" class="section-link">View all <span aria-hidden="true">↗</span></a>
-            </div>
-            <p id="searchStatus" class="search-status" role="status" aria-live="polite"></p>
-            <div id="movieGrid" class="movie-rail"></div>
-            <button id="loadMoreResults" class="load-more-results" type="button" hidden>Load more titles <span aria-hidden="true">↓</span></button>
-        </section>
+            <section id="recommendationsSection" class="catalog-section" hidden>
+                <div class="section-heading">
+                    <div><p class="eyebrow section-eyebrow">MADE FOR YOU</p><h2>Recommended for you</h2></div>
+                </div>
+                <div id="recommendationGrid" class="movie-rail"></div>
+            </section>
+
+            <!-- Grid section -->
+            <section class="catalog-section">
+                <div class="browse-filters" role="group" aria-label="Filter titles">
+                    <div class="filter-heading"><span class="eyebrow">DISCOVER</span><strong>Filter your night</strong></div>
+                    <label for="categoryFilter">Category<select id="categoryFilter"><option value="all">Movies &amp; series</option><option value="movie">Movies</option><option value="tv">TV series</option></select></label>
+                    <label for="genreFilter">Genre<select id="genreFilter"><option value="">All genres</option></select></label>
+                    <button id="resetFilters" type="button">Reset</button>
+                </div>
+                <div class="section-heading">
+                    <div><p class="eyebrow section-eyebrow">TRENDING NOW</p><h2 id="sectionTitle">Popular Movies</h2></div>
+                    <a href="./movies.html" class="section-link">View all <span aria-hidden="true">↗</span></a>
+                </div>
+                <p id="searchStatus" class="search-status" role="status" aria-live="polite"></p>
+                <div id="movieGrid" class="movie-rail"></div>
+                <button id="loadMoreResults" class="load-more-results" type="button" hidden>Load more titles <span aria-hidden="true">↓</span></button>
+            </section>
+
+        </div>
 
     </main>
+
+    <footer class="site-footer">
+        <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-6 sm:flex-row">
+            <a href="./home.html" class="brand footer-brand"><img class="brand-logo" src="../assets/letter-m.png" alt="" aria-hidden="true"><span>MStream</span></a>
+            <p class="footer-note">Powered by TMDB · Crafted for cinema</p>
+        </div>
+    </footer>
 
     <script type="module" src="../src/js/page-transitions.js"></script>
     <script type="module" src="../src/js/assistant.js"></script>

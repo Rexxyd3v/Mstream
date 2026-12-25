@@ -27,18 +27,17 @@ function renderFavorites(grid, favorites) {
         const article = document.createElement("article");
         const poster = item.posterPath ? `https://image.tmdb.org/t/p/w500${item.posterPath}` : "";
 
-        article.className = "group overflow-hidden";
-        article.style.animation = `cardFadeIn 0.6s ease-out backwards ${(index * 0.05)}s`;
+        article.className = "media-card group overflow-hidden";
+        article.style.animation = `cardFadeIn 0.5s ease-out backwards ${(index * 0.04)}s`;
         article.innerHTML = `
             <a href="./details.html?id=${item.id}&type=${item.type}" class="block">
-                <div class="relative overflow-hidden">
-                    <img src="${poster}" alt="${item.title}" class="h-72 w-full object-cover transition duration-300 group-hover:scale-105">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <div class="media-card-poster">
+                    <img src="${poster}" alt="${item.title}" class="media-card-img" loading="lazy">
                 </div>
-                    <div class="catalog-card-copy">
-                        <h3 class="line-clamp-2 text-sm font-semibold text-white">${item.title}</h3>
-                        <p class="mt-1.5 text-xs text-neutral-400">${item.releaseDate || "Unknown"}</p>
-                    </div>
+                <div class="media-card-copy">
+                    <h3>${item.title}</h3>
+                    <div class="media-card-meta"><span>${(item.releaseDate || "").slice(0, 4) || "Saved"}</span><span>${item.type === "tv" ? "Series" : "Movie"}</span></div>
+                </div>
             </a>
         `;
 

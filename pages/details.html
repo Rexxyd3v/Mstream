@@ -8,9 +8,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../dist/output.css">
+    <link rel="stylesheet" href="../dist/output.css?v=20261227">
 </head>
-<body class="bg-neutral-950 text-neutral-100 min-h-screen">
+<body class="page-details bg-black text-neutral-100 min-h-screen">
+
+    <div id="detailBackdrop" class="detail-backdrop" aria-hidden="true"></div>
 
     <!-- NAV -->
     <header class="glass-nav sticky top-0 z-50">
@@ -25,81 +27,71 @@
                 <a href="./tv-series.html" class="rounded-lg px-3.5 py-2 text-neutral-400 hover:bg-white/5 hover:text-white">TV Series</a>
                 <a href="./favorites.html" class="rounded-lg px-3.5 py-2 text-neutral-400 hover:bg-white/5 hover:text-white ">Favorites</a>
             </nav>
-            <!-- Back button -->
-            <button onclick="history.back()" class="hidden items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-neutral-300 transition hover:bg-white/10 hover:text-white sm:flex">
-                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        </div>
+    </header>
+
+    <main id="movieDetails" class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+
+        <!-- Breadcrumb -->
+        <nav class="detail-breadcrumb mb-6 flex items-center gap-2 text-xs text-neutral-400" aria-label="Breadcrumb">
+            <button type="button" onclick="history.back()" class="detail-back-btn">
+                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
                 </svg>
                 Back
             </button>
-        </div>
-    </header>
-
-    <main id="movieDetails" class="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
-
-        <!-- Breadcrumb -->
-        <nav class="mb-6 flex items-center gap-2 text-sm text-neutral-500">
-            <a href="./home.html" class="hover:text-white">Home</a>
-            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            <span class="text-neutral-300">Details</span>
+            <span class="text-neutral-600">/</span>
+            <a href="./home.html" class="hover:text-white transition">Home</a>
+            <span class="text-neutral-600">/</span>
+            <span class="text-neutral-200">Details</span>
         </nav>
 
         <!-- Detail card -->
-        <div class="overflow-hidden rounded-3xl border border-white/6 bg-neutral-900/60 card-inner-glow shadow-[0_32px_80px_rgba(0,0,0,0.7)]">
-
-            <!-- Poster backdrop strip (decorative) -->
-            <div class="h-2 w-full bg-gradient-to-r from-neutral-800 via-neutral-700 to-neutral-800 opacity-60"></div>
-
-            <div class="flex flex-col gap-8 p-6 sm:p-8 md:flex-row md:items-start">
+        <div class="detail-card">
+            <div class="flex flex-col gap-8 p-6 sm:p-10 md:flex-row md:items-start">
 
                 <!-- Poster -->
-                <div class="shrink-0 md:w-56 lg:w-64">
-                    <div class="relative overflow-hidden rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.7)]">
+                <div class="shrink-0 md:w-64 lg:w-72">
+                    <div class="detail-poster-frame">
                         <img
                             id="detailPoster"
-                            src="https://image.tmdb.org/t/p/w500/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg"
+                            src=""
                             alt="Movie poster"
                             class="h-auto w-full object-cover"
                             loading="eager"
                         >
-                        <!-- Overlay shimmer on load -->
-                        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
                     </div>
                 </div>
 
                 <!-- Info -->
                 <div class="flex-1 min-w-0">
-                    <span class="inline-block rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-neutral-400">Now Showing</span>
+                    <span class="spotlight-eyebrow">NOW SHOWING</span>
 
-                    <h1 id="detailTitle" class="mt-3 text-3xl font-black tracking-tight text-white sm:text-4xl">Movie Title</h1>
+                    <h1 id="detailTitle" class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">Loading…</h1>
 
-                    <p id="detailOverview" class="mt-4 text-sm leading-7 text-neutral-400">
-                        Movie overview will appear here.
+                    <p id="detailOverview" class="mt-5 max-w-2xl text-sm leading-7 text-neutral-300 sm:text-base">
+                        Loading synopsis…
                     </p>
 
                     <!-- Meta chips -->
-                    <div class="mt-6 flex flex-wrap gap-3">
-                        <div class="rounded-xl border border-white/6 bg-white/4 card-inner-glow px-4 py-3">
-                            <p class="text-[10px] uppercase tracking-widest text-neutral-500">Release Date</p>
-                            <p id="detailDate" class="mt-1 text-sm font-semibold text-white">—</p>
+                    <div class="mt-7 flex flex-wrap gap-3">
+                        <div class="detail-stat-chip">
+                            <p class="detail-stat-label">Release Date</p>
+                            <p id="detailDate" class="detail-stat-value">—</p>
                         </div>
-                        <div class="rounded-xl border border-white/10 bg-white/5 px-4 py-3">
-                            <p class="text-[10px] uppercase tracking-widest text-neutral-500">TMDB Rating</p>
-                            <p id="detailRating" class="mt-1 flex items-center gap-1 text-sm font-semibold text-white">
-                                <svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                                —
-                            </p>
+                        <div class="detail-stat-chip">
+                            <p class="detail-stat-label">TMDB Rating</p>
+                            <p id="detailRating" class="detail-stat-value detail-stat-rating">—</p>
                         </div>
                     </div>
 
                     <!-- Action buttons -->
-                    <div class="mt-8 flex flex-wrap gap-3">
-                        <button id="watchButton" type="button" class="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-black shadow-lg transition hover:bg-neutral-200 active:scale-95 ripple">
-                            <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
-                            Watch Now
+                    <div class="mt-8 flex flex-wrap items-center gap-3">
+                        <button id="watchButton" type="button" class="spotlight-watch">
+                            <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+                            <span>Watch Now</span>
                         </button>
-                        <button id="favoriteButton" type="button" class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10 active:scale-95 ripple">
-                            <svg class="h-4 w-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                        <button id="favoriteButton" type="button" class="spotlight-info">
                             Add to Favorites
                         </button>
                     </div>

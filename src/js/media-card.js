@@ -16,13 +16,22 @@ export function createMediaCard(item, { type = item.media_type === "tv" ? "tv" :
         return element;
     };
     if (item.poster_path) {
+        const media = document.createElement("div");
+        media.className = "media-card-poster";
         const image = document.createElement("img");
         image.src = `https://image.tmdb.org/t/p/w500${item.poster_path}`;
         image.alt = name;
         image.loading = "lazy";
-        image.className = "h-64 w-full object-cover";
-        image.addEventListener("error", () => image.replaceWith(placeholder()), { once: true });
-        link.append(image);
+        image.className = "media-card-img";
+        image.addEventListener("error", () => media.replaceWith(placeholder()), { once: true });
+        media.append(image);
+        if (item.vote_average) {
+            const badge = document.createElement("span");
+            badge.className = "media-card-badge";
+            badge.textContent = `★ ${item.vote_average.toFixed(1)}`;
+            media.append(badge);
+        }
+        link.append(media);
     } else link.append(placeholder());
     const copy = document.createElement("div");
     copy.className = "media-card-copy p-4";

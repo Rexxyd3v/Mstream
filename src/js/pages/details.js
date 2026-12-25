@@ -94,10 +94,15 @@ document.addEventListener("DOMContentLoaded", async () => {
             poster.src = media.poster_path ? IMAGE_BASE_URL + media.poster_path : "";
             poster.alt = `${item.title || "Title"} poster`;
         }
+        const backdrop = document.getElementById("detailBackdrop");
+        if (backdrop && media.backdrop_path) {
+            backdrop.style.backgroundImage = `url("https://image.tmdb.org/t/p/w1280${media.backdrop_path}")`;
+            backdrop.classList.add("is-ready");
+        }
         if (title) title.textContent = item.title || "Untitled";
         if (overview) overview.textContent = item.overview || "No description available.";
         if (date) date.textContent = item.releaseDate || "Unknown";
-        if (rating) rating.textContent = item.voteAverage ? item.voteAverage.toFixed(1) : "N/A";
+        if (rating) rating.textContent = item.voteAverage ? `★ ${item.voteAverage.toFixed(1)}` : "N/A";
 
         if (auth) {
             onAuthStateChanged(auth, (user) => {
@@ -111,16 +116,17 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         if (watchButton) {
             if (auth) await auth.authStateReady();
-            const originalLabel = watchButton.textContent;
+            const labelEl = watchButton.querySelector("span") || watchButton;
+            const originalLabel = labelEl.textContent;
             const startOver = document.createElement("button");
             startOver.type = "button";
-            startOver.className = "history-start-over";
+            startOver.className = "spotlight-info history-start-over";
             startOver.textContent = "Start over";
             startOver.hidden = true;
             watchButton.after(startOver);
             function updateContinue() {
                 const saved = getLastSelection(media.id, mediaType);
-                watchButton.textContent = saved ? (mediaType === "tv" ? `Continue · S${saved.season} E${saved.episode}` : "Continue watching") : originalLabel;
+                labelEl.textContent = saved ? (mediaType === "tv" ? `Continue · S${saved.season} E${saved.episode}` : "Continue watching") : originalLabel;
                 startOver.hidden = !saved;
             }
             updateContinue();
